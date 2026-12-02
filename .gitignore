@@ -1,7 +1,12 @@
+# Build output, dependencies, and tool caches
 /dist/
-/node_modules/
-.DS_Store
-*.log
+/build/
+/coverage/
+/.cache/
+node_modules/
+*.tsbuildinfo
+
+# Local environment and runtime files
 .env
 .env.*
 .envrc
@@ -12,3 +17,8 @@
 !.env.*.example
 !.env.*.sample
 !.env.*.template
+*.log
+
+# OS metadata
+.DS_Store
+Thumbs.db
