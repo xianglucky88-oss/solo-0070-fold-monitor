@@ -1,0 +1,37 @@
+{
+  "project_shape": "frontend",
+  "language": "JavaScript",
+  "runtime": "Node.js >=20 and browser",
+  "platforms": [
+    "linux"
+  ],
+  "source_extensions": [
+    ".js"
+  ],
+  "testing": "deferred",
+  "build_command": "npm run build",
+  "start_command": "npm start",
+  "default_port": 8070,
+  "workflow_checks": [
+    {
+      "workflow_id": "input",
+      "command": "node tools/preview-check.js input"
+    },
+    {
+      "workflow_id": "delay",
+      "command": "node tools/preview-check.js delay"
+    },
+    {
+      "workflow_id": "fold",
+      "command": "node tools/preview-check.js fold"
+    },
+    {
+      "workflow_id": "protect",
+      "command": "node tools/preview-check.js protect"
+    },
+    {
+      "workflow_id": "export",
+      "command": "node tools/preview-check.js export"
+    }
+  ]
+}

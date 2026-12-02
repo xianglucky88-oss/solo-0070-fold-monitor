@@ -1,0 +1,223 @@
+{
+  "name": "solo-0070-fold-monitor",
+  "product_title": "折声监听台",
+  "project_shape": "frontend",
+  "modules": [
+    {
+      "id": "audio/riff.js",
+      "path": "audio/riff.js",
+      "symbols": [
+        "chunks"
+      ]
+    },
+    {
+      "id": "audio/wave-format.js",
+      "path": "audio/wave-format.js",
+      "symbols": [
+        "format"
+      ]
+    },
+    {
+      "id": "audio/decode.js",
+      "path": "audio/decode.js",
+      "symbols": [
+        "decodeWav"
+      ]
+    },
+    {
+      "id": "audio/source-stats.js",
+      "path": "audio/source-stats.js",
+      "symbols": [
+        "sourceStats"
+      ]
+    },
+    {
+      "id": "audio/recipe.js",
+      "path": "audio/recipe.js",
+      "symbols": [
+        "validateRecipe"
+      ]
+    },
+    {
+      "id": "audio/delay.js",
+      "path": "audio/delay.js",
+      "symbols": [
+        "compileRoutes"
+      ]
+    },
+    {
+      "id": "audio/matrix.js",
+      "path": "audio/matrix.js",
+      "symbols": [
+        "downmix"
+      ]
+    },
+    {
+      "id": "audio/render.js",
+      "path": "audio/render.js",
+      "symbols": [
+        "renderMix"
+      ]
+    },
+    {
+      "id": "audio/fold.js",
+      "path": "audio/fold.js",
+      "symbols": [
+        "fold"
+      ]
+    },
+    {
+      "id": "audio/compatibility.js",
+      "path": "audio/compatibility.js",
+      "symbols": [
+        "compatibility"
+      ]
+    },
+    {
+      "id": "audio/correlation.js",
+      "path": "audio/correlation.js",
+      "symbols": [
+        "correlation"
+      ]
+    },
+    {
+      "id": "audio/headroom.js",
+      "path": "audio/headroom.js",
+      "symbols": [
+        "headroom"
+      ]
+    },
+    {
+      "id": "audio/meter.js",
+      "path": "audio/meter.js",
+      "symbols": [
+        "meter"
+      ]
+    },
+    {
+      "id": "audio/encode.js",
+      "path": "audio/encode.js",
+      "symbols": [
+        "encodeWav"
+      ]
+    },
+    {
+      "id": "audio/envelope.js",
+      "path": "audio/envelope.js",
+      "symbols": [
+        "envelope"
+      ]
+    }
+  ],
+  "workflows": [
+    {
+      "id": "input",
+      "name": "解码并解释原始声道",
+      "entry": "浏览器中的「解码并解释原始声道」流程",
+      "success": "读取格式与采样，按布置显示各声道峰值",
+      "failure": "截断和格式不符报错",
+      "verification": "node tools/preview-check.js input",
+      "steps": [
+        "audio/riff.js (chunks)",
+        "audio/wave-format.js (format)",
+        "audio/decode.js (decodeWav)",
+        "audio/source-stats.js (sourceStats)"
+      ],
+      "module_ids": [
+        "audio/riff.js",
+        "audio/wave-format.js",
+        "audio/decode.js",
+        "audio/source-stats.js"
+      ]
+    },
+    {
+      "id": "delay",
+      "name": "设置路由时移",
+      "entry": "浏览器中的「设置路由时移」流程",
+      "success": "把毫秒变成整数样点并合成左右声道",
+      "failure": "延迟样点产生错误会错移脉冲及文件尾",
+      "verification": "node tools/preview-check.js delay",
+      "steps": [
+        "audio/recipe.js (validateRecipe)",
+        "audio/delay.js (compileRoutes)",
+        "audio/matrix.js (downmix)",
+        "audio/render.js (renderMix)"
+      ],
+      "module_ids": [
+        "audio/recipe.js",
+        "audio/delay.js",
+        "audio/matrix.js",
+        "audio/render.js"
+      ]
+    },
+    {
+      "id": "fold",
+      "name": "检查折叠兼容",
+      "entry": "浏览器中的「检查折叠兼容」流程",
+      "success": "先合成一对声道再折为单声道并报告相关性",
+      "failure": "左右反相时监测到抵消",
+      "verification": "node tools/preview-check.js fold",
+      "steps": [
+        "audio/matrix.js (downmix)",
+        "audio/fold.js (fold)",
+        "audio/compatibility.js (compatibility)",
+        "audio/correlation.js (correlation)"
+      ],
+      "module_ids": [
+        "audio/matrix.js",
+        "audio/fold.js",
+        "audio/compatibility.js",
+        "audio/correlation.js"
+      ]
+    },
+    {
+      "id": "protect",
+      "name": "限制样点峰值",
+      "entry": "浏览器中的「限制样点峰值」流程",
+      "success": "以交付波形峰值计算全局增益并复测",
+      "failure": "浓缩合成造成超限时增益保护生效",
+      "verification": "node tools/preview-check.js protect",
+      "steps": [
+        "audio/matrix.js (downmix)",
+        "audio/headroom.js (headroom)",
+        "audio/meter.js (meter)",
+        "audio/render.js (renderMix)"
+      ],
+      "module_ids": [
+        "audio/matrix.js",
+        "audio/headroom.js",
+        "audio/meter.js",
+        "audio/render.js"
+      ]
+    },
+    {
+      "id": "export",
+      "name": "编码试听结果",
+      "entry": "浏览器中的「编码试听结果」流程",
+      "success": "将当前交付内容编码，回读声道/帧数",
+      "failure": "错误文件头或声道交错会破坏回读",
+      "verification": "node tools/preview-check.js export",
+      "steps": [
+        "audio/render.js (renderMix)",
+        "audio/encode.js (encodeWav)",
+        "audio/decode.js (decodeWav)",
+        "audio/envelope.js (envelope)"
+      ],
+      "module_ids": [
+        "audio/render.js",
+        "audio/encode.js",
+        "audio/decode.js",
+        "audio/envelope.js"
+      ]
+    }
+  ],
+  "complexity": {
+    "mechanisms": [
+      "state_machine",
+      "resource_lifecycle",
+      "time_semantics",
+      "policy_rules",
+      "export_freeze"
+    ]
+  }
+}
