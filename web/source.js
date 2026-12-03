@@ -4,5 +4,5 @@ export async function sourceFromFile(file){
   if(!file||file.size>24000000) throw Error('请选择小于 24 MB 的 WAV。');
   const source=decodeWav(await file.arrayBuffer());
   const layout=Object.keys(layouts).find(key=>layouts[key].length===source.samples.length);
-  return {source,layout,label:file.name};
+  return {source,layout,label:file.name,labels:source.labels};
 }

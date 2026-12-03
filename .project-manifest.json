@@ -107,6 +107,15 @@
       "symbols": [
         "envelope"
       ]
+    },
+    {
+      "id": "audio/roles.js",
+      "path": "audio/roles.js",
+      "symbols": [
+        "slotReports",
+        "resolution",
+        "remapSource"
+      ]
     }
   ],
   "workflows": [
@@ -208,6 +217,24 @@
         "audio/encode.js",
         "audio/decode.js",
         "audio/envelope.js"
+      ]
+    },
+    {
+      "id": "roles",
+      "name": "核验来料角色并接回旧混音",
+      "entry": "浏览器中的「来料角色核验」流程",
+      "success": "按帧内槽位保留可信角色与疑点，确认锚点后把新源按角色接回旧混音",
+      "failure": "输出所需角色仍有歧义或与可信标签/确认冲突时禁止替换，旧源与配方继续可用",
+      "verification": "node tools/role-check.js",
+      "steps": [
+        "audio/decode.js (decodeWav)",
+        "audio/roles.js (slotReports)",
+        "audio/roles.js (resolution)",
+        "audio/roles.js (remapSource)"
+      ],
+      "module_ids": [
+        "audio/decode.js",
+        "audio/roles.js"
       ]
     }
   ],

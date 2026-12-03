@@ -126,3 +126,64 @@ input[type=file] {
     margin-top: 1rem;
   }
 }
+.role-panel {
+  margin-top: 1rem;
+  background: #f7faf8;
+  border: 1px solid #8aa39b;
+  border-radius: 8px;
+  padding: 1rem;
+}
+.role-panel h2 {
+  margin-top: 0;
+}
+.role-slots {
+  display: grid;
+  gap: .45rem;
+}
+.role-slots li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem;
+  background: #e4ece7;
+  border-radius: 4px;
+  padding: .4rem .55rem;
+}
+.role-slots li[data-status=trusted] {
+  border-left: 4px solid #205747;
+}
+.role-slots li[data-status=confirmed] {
+  border-left: 4px solid #2d6cdf;
+}
+.role-slots li[data-status=inferred] {
+  border-left: 4px solid #8aa39b;
+}
+.role-slots li[data-status=conflict],
+.role-slots li[data-status=missing],
+.role-slots li[data-status=foreign],
+.role-slots li[data-status=unknown] {
+  border-left: 4px solid #b4632a;
+}
+.slot-title {
+  font-weight: 600;
+}
+.slot-role {
+  color: #375a51;
+}
+.slot-controls {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: .35rem;
+  align-items: center;
+}
+.role-ready {
+  color: #205747;
+  font-weight: 600;
+}
+.role-blocked {
+  color: #b4632a;
+}
+.role-actions {
+  display: flex;
+  gap: .55rem;
+}
