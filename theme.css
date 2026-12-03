@@ -93,6 +93,20 @@ form {
   margin-top: 1rem;
   border-radius: 8px;
 }
+.ride {
+  padding: 1rem;
+  background: #f7faf8;
+  margin-top: 1rem;
+  border-radius: 8px;
+  border: 1px solid #c8d7d1;
+}
+.ride h2 {
+  margin-top: 0;
+}
+.ride .hint {
+  color: #375a51;
+  margin: .3rem 0 .8rem;
+}
 form h2 {
   margin-top: 0;
 }

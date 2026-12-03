@@ -20,7 +20,12 @@
 <table>
 <thead><tr><th>输入</th><th>左系数</th><th>右系数</th><th>延迟（毫秒）</th><th>静音</th></tr></thead>
 <tbody id="routes"></tbody></table></div>
-<div class="finish"><label>交付 <select id="mode"><option value="stereo">立体声</option><option value="mono">单声道</option></select></label><label>峰值上限（dB） <input id="ceiling" type="number" min="-30" max="0" step=".1" value="-1"></label><label><input id="protect" type="checkbox" checked> 保护裕量</label><button type="submit">生成监听结果</button></div></form></main>
+<div class="finish"><label>交付 <select id="mode"><option value="stereo">立体声</option><option value="mono">单声道</option></select></label><label>峰值上限（dB） <input id="ceiling" type="number" min="-30" max="0" step=".1" value="-1"></label><label><input id="protect" type="checkbox" checked> 保护裕量</label><button type="submit">生成监听结果</button></div></form>
+<section class="ride" aria-label="话筒走带">
+<h2>话筒走带</h2>
+<p class="hint">在控制点档位间求总调节量最小的走带；核验段逐帧限制左右差值，静音路不作贡献。无解时保留上一件制品。</p>
+<div class="finish"><button id="ride-run" type="button">求解走带</button><button id="ride-strict" type="button">严格核验段（叠加失败/单听合格）</button><button id="ride-pin" type="button">钉死中段改稿</button><button id="ride-listen" type="button" disabled>试听走带</button></div>
+</section></main>
 <script type="module" src="web/app.js"></script>
 </body>
 </html>
