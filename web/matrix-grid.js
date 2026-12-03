@@ -9,6 +9,9 @@ export function showMatrix(table,routes){
       else {input.type='number';input.min=min;input.max=max;input.step='any';input.value=val;input.dataset.increment=step;}
       td.append(input);tr.append(td);
     }
+    const td=document.createElement('td');
+    td.name='filter'; td.textContent=route.filter?route.filter.name||'（未命名滤波）':'—';
+    tr.append(td);
     return tr;
   }));
 }

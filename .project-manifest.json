@@ -35,7 +35,8 @@
       "id": "audio/recipe.js",
       "path": "audio/recipe.js",
       "symbols": [
-        "validateRecipe"
+        "validateRecipe",
+        "validFilter"
       ]
     },
     {
@@ -46,10 +47,26 @@
       ]
     },
     {
+      "id": "audio/filter.js",
+      "path": "audio/filter.js",
+      "symbols": [
+        "convolve"
+      ]
+    },
+    {
       "id": "audio/matrix.js",
       "path": "audio/matrix.js",
       "symbols": [
-        "downmix"
+        "downmix",
+        "prepared",
+        "tailFrames"
+      ]
+    },
+    {
+      "id": "audio/program.js",
+      "path": "audio/program.js",
+      "symbols": [
+        "renderProgram"
       ]
     },
     {
@@ -106,6 +123,47 @@
       "path": "audio/envelope.js",
       "symbols": [
         "envelope"
+      ]
+    },
+    {
+      "id": "audio/plan.js",
+      "path": "audio/plan.js",
+      "symbols": [
+        "defaultPlan",
+        "validatePlan"
+      ]
+    },
+    {
+      "id": "audio/verify.js",
+      "path": "audio/verify.js",
+      "symbols": [
+        "verifyProgram",
+        "segmentRms"
+      ]
+    },
+    {
+      "id": "audio/solve.js",
+      "path": "audio/solve.js",
+      "symbols": [
+        "solveRecipe"
+      ]
+    },
+    {
+      "id": "audio/digest.js",
+      "path": "audio/digest.js",
+      "symbols": [
+        "sha256Bytes",
+        "digestText",
+        "digestSamples",
+        "canonical"
+      ]
+    },
+    {
+      "id": "audio/backup.js",
+      "path": "audio/backup.js",
+      "symbols": [
+        "signBackup",
+        "restoreBackup"
       ]
     }
   ],
@@ -208,6 +266,65 @@
         "audio/encode.js",
         "audio/decode.js",
         "audio/envelope.js"
+      ]
+    },
+    {
+      "id": "verify",
+      "name": "核验分段电平",
+      "entry": "浏览器中的「核验分段电平」流程",
+      "success": "对白与干扰按各路真实延迟和有符号叠加分别核算并对照各段限值，两类试听与成品共用同一个保护增益",
+      "failure": "前段尾响进入后一核验段时仍按全件同位置核算",
+      "verification": "node tools/preview-check.js verify",
+      "steps": [
+        "audio/program.js (renderProgram)",
+        "audio/plan.js (validatePlan)",
+        "audio/verify.js (verifyProgram)"
+      ],
+      "module_ids": [
+        "audio/program.js",
+        "audio/plan.js",
+        "audio/verify.js"
+      ]
+    },
+    {
+      "id": "solve",
+      "name": "求解恒定配方",
+      "entry": "浏览器中的「求解恒定配方」流程",
+      "success": "在授权路线内换档位系数或选候选滤波，得出全篇恒定且所有核验段过线的配方",
+      "failure": "无解时指出不能同时达标的段与锁定条件",
+      "verification": "node tools/preview-check.js solve && node tools/preview-check.js conflict",
+      "steps": [
+        "audio/plan.js (validatePlan)",
+        "audio/filter.js (convolve)",
+        "audio/solve.js (solveRecipe)",
+        "audio/program.js (renderProgram)",
+        "audio/verify.js (verifyProgram)"
+      ],
+      "module_ids": [
+        "audio/plan.js",
+        "audio/filter.js",
+        "audio/solve.js",
+        "audio/program.js",
+        "audio/verify.js"
+      ]
+    },
+    {
+      "id": "backup",
+      "name": "签认备用配方",
+      "entry": "浏览器中的「签认备用配方」流程",
+      "success": "交付 WAV 与经签认的备用配方，换机器重出同样的样点及峰值",
+      "failure": "缺少实际系数或绑定的延迟时拒绝重出并保留上次的备用版",
+      "verification": "node tools/preview-check.js backup",
+      "steps": [
+        "audio/digest.js (digestSamples)",
+        "audio/backup.js (signBackup)",
+        "audio/backup.js (restoreBackup)",
+        "audio/render.js (renderMix)"
+      ],
+      "module_ids": [
+        "audio/digest.js",
+        "audio/backup.js",
+        "audio/render.js"
       ]
     }
   ],

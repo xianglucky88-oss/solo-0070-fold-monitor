@@ -32,6 +32,22 @@
     {
       "workflow_id": "export",
       "command": "node tools/preview-check.js export"
+    },
+    {
+      "workflow_id": "verify",
+      "command": "node tools/preview-check.js verify"
+    },
+    {
+      "workflow_id": "solve",
+      "command": "node tools/preview-check.js solve"
+    },
+    {
+      "workflow_id": "conflict",
+      "command": "node tools/preview-check.js conflict"
+    },
+    {
+      "workflow_id": "backup",
+      "command": "node tools/preview-check.js backup"
     }
   ]
 }

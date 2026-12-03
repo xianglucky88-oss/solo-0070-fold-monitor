@@ -18,9 +18,36 @@
 <h2>声道矩阵</h2><ul id="input-peaks" aria-label="输入声道峰值"></ul>
 <div class="scroll">
 <table>
-<thead><tr><th>输入</th><th>左系数</th><th>右系数</th><th>延迟（毫秒）</th><th>静音</th></tr></thead>
+<thead><tr><th>输入</th><th>左系数</th><th>右系数</th><th>延迟（毫秒）</th><th>静音</th><th>滤波</th></tr></thead>
 <tbody id="routes"></tbody></table></div>
-<div class="finish"><label>交付 <select id="mode"><option value="stereo">立体声</option><option value="mono">单声道</option></select></label><label>峰值上限（dB） <input id="ceiling" type="number" min="-30" max="0" step=".1" value="-1"></label><label><input id="protect" type="checkbox" checked> 保护裕量</label><button type="submit">生成监听结果</button></div></form></main>
+<div class="finish"><label>交付 <select id="mode"><option value="stereo">立体声</option><option value="mono">单声道</option></select></label><label>峰值上限（dB） <input id="ceiling" type="number" min="-30" max="0" step=".1" value="-1"></label><label><input id="protect" type="checkbox" checked> 保护裕量</label><button type="submit">生成监听结果</button></div></form>
+<section class="panel">
+<h2>核验段</h2>
+<p class="hint">对白与非对白按各路真实延迟和有符号叠加分别核算；两类试听与成品共用全件实际输出峰值产生的同一个保护增益。</p>
+<div class="scroll">
+<table>
+<thead><tr><th>起点（秒）</th><th>终点（秒）</th><th>对白下限（dB）</th><th>干扰上限（dB）</th><th></th></tr></thead>
+<tbody id="segments"></tbody></table></div>
+<div class="finish"><button id="add-segment" type="button">添加核验段</button><button id="check" type="button">核验当前配方</button><button id="solve" type="button">求解配方</button><button id="apply-solve" type="button" disabled>应用求解结果</button></div>
+<details><summary>求解授权（对白路、锁定路、授权路、档位、候选滤波）</summary><textarea id="plan" rows="10" spellcheck="false"></textarea></details>
+<ul id="verify-result"></ul>
+<ul id="solve-result"></ul>
+</section>
+<section class="panel">
+<h2>分段试听</h2>
+<div class="finish"><select id="aud-segment" aria-label="核验段"></select>
+<label><input type="radio" name="aud-type" value="product" checked> 成品</label>
+<label><input type="radio" name="aud-type" value="dialogue"> 对白</label>
+<label><input type="radio" name="aud-type" value="interference"> 干扰</label>
+<button id="aud-play" type="button">试听段</button></div>
+<p class="hint">单听片段取自完整节目同位置的过滤结果，并带同一个保护电平。</p>
+</section>
+<section class="panel">
+<h2>交付放映</h2>
+<div class="finish"><button id="backup-save" type="button" disabled>下载备用配方</button><label>导入备用配方 <input id="backup-load" type="file" accept=".json,application/json"></label></div>
+<p id="backup-status" role="status"></p>
+</section>
+</main>
 <script type="module" src="web/app.js"></script>
 </body>
 </html>

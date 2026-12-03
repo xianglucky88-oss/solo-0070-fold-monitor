@@ -93,6 +93,27 @@ form {
   margin-top: 1rem;
   border-radius: 8px;
 }
+.panel {
+  padding: 1rem;
+  background: #f7faf8;
+  margin-top: 1rem;
+  border-radius: 8px;
+}
+.panel h2 {
+  margin-top: 0;
+}
+.hint {
+  color: #375a51;
+  font-size: .92rem;
+}
+#plan {
+  width: 100%;
+  box-sizing: border-box;
+  font-family: ui-monospace,monospace;
+}
+#verify-result li:first-child,#solve-result li:first-child {
+  font-weight: 600;
+}
 form h2 {
   margin-top: 0;
 }
