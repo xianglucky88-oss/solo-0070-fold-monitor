@@ -1,4 +1,5 @@
 import {demoSource} from '../audio/demo.js';
+import {encodeWav} from '../audio/encode.js';
 import {layoutTitles} from '../audio/layouts.js';
 import {sourceFromFile} from './source.js';
 import {showMatrix} from './matrix-grid.js';
@@ -9,9 +10,16 @@ import {listen,stop} from './audition.js';
 import {downloadMix} from './download.js';
 import {monitorSession} from './session.js';
 import {showInput} from './input-summary.js';
+import {initDeliveryPanel,registerDeliveryIssuer} from './delivery-panel.js';
 const $=id=>document.getElementById(id);
-const example=()=>({source:demoSource(),layout:'surround',label:'六声道合成样音'});
+const example=()=>{const source=demoSource();return {source,layout:'surround',label:'六声道合成样音',bytes:encodeWav(source.samples,source.rate)};};
 const session=monitorSession(example());
+registerDeliveryIssuer(()=>({
+  sourceBytes:session.input.bytes ?? encodeWav(session.input.source.samples,session.input.source.rate),
+  recipe:{routes:readMatrix($('routes')),mode:$('mode').value,ceiling:$('ceiling').valueAsNumber,
+    protect:$('protect').checked,layout:session.input.layout},
+}));
+initDeliveryPanel();
 let load=0;
 function render(){
   stop();

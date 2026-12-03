@@ -107,6 +107,54 @@
       "symbols": [
         "envelope"
       ]
+    },
+    {
+      "id": "audio/delivery/sha256.js",
+      "path": "audio/delivery/sha256.js",
+      "symbols": [
+        "sha256Hex"
+      ]
+    },
+    {
+      "id": "audio/delivery/pcm.js",
+      "path": "audio/delivery/pcm.js",
+      "symbols": [
+        "readWavPcm",
+        "pcmIdentityOf",
+        "wrapPcmWav",
+        "appendRiffChunk",
+        "pcmPeakFromData"
+      ]
+    },
+    {
+      "id": "audio/delivery/credential.js",
+      "path": "audio/delivery/credential.js",
+      "symbols": [
+        "createCredential",
+        "validateCredential",
+        "makeRanges",
+        "buildApprovedWav"
+      ]
+    },
+    {
+      "id": "audio/delivery/match-parts.js",
+      "path": "audio/delivery/match-parts.js",
+      "symbols": [
+        "buildMatches",
+        "solveAssignments",
+        "maximumMatching",
+        "assembleAssignment",
+        "longestCommonFrameRun",
+        "diagnoseRange"
+      ]
+    },
+    {
+      "id": "audio/delivery/verify.js",
+      "path": "audio/delivery/verify.js",
+      "symbols": [
+        "verifyDelivery",
+        "REASON_LABELS"
+      ]
     }
   ],
   "workflows": [
@@ -208,6 +256,33 @@
         "audio/encode.js",
         "audio/decode.js",
         "audio/envelope.js"
+      ]
+    },
+    {
+      "id": "delivery",
+      "name": "交件凭据核验",
+      "entry": "浏览器中的「交件凭据核验」面板或 node tools/delivery-check.js verify",
+      "success": "源锁、锁定配方重建与批准 PCM 身份一致；整件或乱序无编号分件完整覆盖全部范围，歧义归属保留但成品核验通过",
+      "failure": "区分源不符、当前规则不能用锁定配方重建获批 PCM、来件不符；失败不进入当前试听并保留旧件",
+      "verification": "node tools/preview-check.js delivery",
+      "steps": [
+        "audio/delivery/pcm.js (pcmIdentityOf)",
+        "audio/delivery/credential.js (createCredential)",
+        "audio/delivery/match-parts.js (buildMatches/solveAssignments)",
+        "audio/delivery/verify.js (verifyDelivery)",
+        "tools/delivery-selftest.js (runDeliverySelfTest)"
+      ],
+      "module_ids": [
+        "audio/delivery/sha256.js",
+        "audio/delivery/pcm.js",
+        "audio/delivery/credential.js",
+        "audio/delivery/match-parts.js",
+        "audio/delivery/verify.js",
+        "tools/delivery-check.js",
+        "tools/delivery-selftest.js",
+        "tools/delivery-fixtures.js",
+        "tools/delivery-store.js",
+        "web/delivery-panel.js"
       ]
     }
   ],

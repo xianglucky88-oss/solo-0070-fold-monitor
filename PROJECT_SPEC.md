@@ -13,5 +13,6 @@
 | 检查折叠兼容 | 先合成一对声道再折为单声道并报告相关性 | 左右反相时监测到抵消 | `node tools/preview-check.js fold` |
 | 限制样点峰值 | 以交付波形峰值计算全局增益并复测 | 浓缩合成造成超限时增益保护生效 | `node tools/preview-check.js protect` |
 | 编码试听结果 | 将当前交付内容编码，回读声道/帧数 | 错误文件头或声道交错会破坏回读 | `node tools/preview-check.js export` |
+| 交件凭据核验 | 锁定源 PCM 身份、实际矩阵/延迟/静音/折叠/峰值限额与批准成品身份，核验整件或乱序无编号分件 | 源换、配方重建失败、来件末样点被改分别归类；歧义归属保留；失败保留旧件 | `node tools/preview-check.js delivery` |
 
-可运行 `node tools/preview-check.js` 一次检查上表全部操作。数据合同和显示限制见 `README.md`。
+可运行 `node tools/preview-check.js` 一次检查上表全部操作（含 `delivery` 端到端自检）。数据合同和显示限制见 `README.md`；交件核验协议与 CLI 见 README「交件凭据核验」。
