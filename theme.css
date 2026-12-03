@@ -126,3 +126,119 @@ input[type=file] {
     margin-top: 1rem;
   }
 }
+
+.reference-panel {
+  margin-top: 1rem;
+  padding: .85rem;
+  border: 1px solid rgba(103, 235, 206, .22);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, .04);
+}
+.reference-heading h2 {
+  margin: 0 0 .35rem;
+  font-size: 1.05rem;
+  color: #dffff5;
+}
+.reference-heading p {
+  margin: 0 0 .65rem;
+  color: #b9d8cf;
+  font-size: .9rem;
+  line-height: 1.55;
+}
+#reference-scope {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 4px;
+  cursor: crosshair;
+  touch-action: none;
+  background: #0b2323;
+}
+.range-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .55rem;
+  margin-top: .65rem;
+  color: #d7eee7;
+  font-size: .92rem;
+}
+.range-controls input[type=number] {
+  width: 7.5ch;
+  color: #16352c;
+  background: #f7fffb;
+  border: 1px solid #799a8e;
+  border-radius: 4px;
+  padding: .3rem .4rem;
+}
+.range-detail {
+  color: #9fc7bb;
+  font-variant-numeric: tabular-nums;
+}
+.ab-transport {
+  margin-top: 1rem;
+}
+.ab-transport button.active {
+  background: #67ebce;
+  border-color: #67ebce;
+  color: #08201c;
+  box-shadow: 0 0 0 2px rgba(103, 235, 206, .22);
+}
+.confirm-button {
+  background: #ffcf79;
+  border-color: #e0a944;
+  color: #2b2108;
+  font-weight: 650;
+}
+.comparison {
+  margin-top: .8rem;
+  display: grid;
+  gap: .6rem;
+}
+.confirmed-info,
+.match-status {
+  margin: 0;
+  padding: .7rem .85rem;
+  border: 1px solid rgba(255, 255, 255, .14);
+  border-radius: 6px;
+  background: rgba(255, 255, 255, .06);
+  color: #e8fff9;
+  font-size: .92rem;
+  line-height: 1.6;
+}
+.match-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: .6rem;
+  margin-bottom: .55rem;
+}
+.match-card {
+  display: grid;
+  gap: .18rem;
+  padding: .6rem .7rem;
+  border-radius: 5px;
+  background: rgba(10, 38, 35, .72);
+  border: 1px solid rgba(103, 235, 206, .18);
+  font-variant-numeric: tabular-nums;
+}
+.match-card span {
+  color: #b9d8cf;
+}
+.match-message {
+  margin: 0;
+  color: #d7eee7;
+}
+.workflow-hint {
+  margin: .8rem 0 0;
+  color: #375a51;
+  font-size: .9rem;
+  line-height: 1.6;
+}
+@media(max-width: 680px) {
+  .ab-transport button {
+    flex: 1 1 auto;
+  }
+  .range-controls label {
+    flex: 1 1 100%;
+  }
+}

@@ -32,6 +32,18 @@
     {
       "workflow_id": "export",
       "command": "node tools/preview-check.js export"
+    },
+    {
+      "workflow_id": "ab-match",
+      "command": "node tools/preview-check.js ab"
+    },
+    {
+      "workflow_id": "ab-player",
+      "command": "node tools/ab-player-check.js"
+    },
+    {
+      "workflow_id": "app-smoke",
+      "command": "node tools/app-smoke.js"
     }
   ]
 }

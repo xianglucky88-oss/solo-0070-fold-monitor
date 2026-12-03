@@ -107,6 +107,38 @@
       "symbols": [
         "envelope"
       ]
+    },
+    {
+      "id": "audio/ab-match.js",
+      "path": "audio/ab-match.js",
+      "symbols": [
+        "normalizeReferenceRange",
+        "referenceEnergy",
+        "planLevelMatch"
+      ]
+    },
+    {
+      "id": "audio/crossfade.js",
+      "path": "audio/crossfade.js",
+      "symbols": [
+        "CROSSFADE_DURATION_MS",
+        "linearLevel",
+        "evaluateRampLevels"
+      ]
+    },
+    {
+      "id": "web/ab-player.js",
+      "path": "web/ab-player.js",
+      "symbols": [
+        "AbAuditionPlayer"
+      ]
+    },
+    {
+      "id": "web/reference-selector.js",
+      "path": "web/reference-selector.js",
+      "symbols": [
+        "ReferenceSelector"
+      ]
     }
   ],
   "workflows": [
@@ -208,6 +240,28 @@
         "audio/encode.js",
         "audio/decode.js",
         "audio/envelope.js"
+      ]
+    },
+    {
+      "id": "ab-compare",
+      "name": "确认版与候选同声源电平匹配试听",
+      "entry": "浏览器中的「确认当前候选为成品」、圈选参照段与 A/B 切换流程",
+      "success": "冻结确认版路由、声道、保护和尾部；按圈选段平方均值只衰减较高版本；20 ms 交叉淡化并保持同一源样点时间",
+      "failure": "参照段越界或一侧全静音时拒绝匹配并说明；声源切换后旧异步播放不得发声，未重新确认不得下载",
+      "verification": "node tools/preview-check.js ab && node tools/ab-player-check.js && node tools/app-smoke.js",
+      "steps": [
+        "audio/ab-match.js (planLevelMatch)",
+        "audio/crossfade.js (evaluateRampLevels)",
+        "web/reference-selector.js (ReferenceSelector)",
+        "web/ab-player.js (AbAuditionPlayer)",
+        "web/app.js (确认冻结与 A/B 状态)"
+      ],
+      "module_ids": [
+        "audio/ab-match.js",
+        "audio/crossfade.js",
+        "web/reference-selector.js",
+        "web/ab-player.js",
+        "web/app.js"
       ]
     }
   ],

@@ -1,26 +1,71 @@
-<!doctype html><html lang="zh-CN">
+<!doctype html>
+<html lang="zh-CN">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="theme.css">
-<title>折声监听台</title>
+<title>折声监听台 · 确认版/候选 A-B 对照</title>
 </head>
 <body>
 <main>
 <header>
-<h1>折声监听台</h1>
-<div><label>导入 PCM WAV <input id="upload" type="file" accept=".wav,audio/wav"></label><button id="demo">恢复样音</button></div><p id="source"></p></header>
-<section class="monitor">
-<div class="scope">
-<canvas id="scope" width="744" height="200" aria-label="输出波形"></canvas><ul id="meters"></ul></div>
-<div class="transport"><button id="play">试听输出</button><button id="stop">停止</button><button id="save">下载 WAV</button><output id="status" role="status"></output></div></section>
+  <h1>折声监听台</h1>
+  <div><label>导入 PCM WAV <input id="upload" type="file" accept=".wav,audio/wav"></label><button id="demo" type="button">恢复样音</button></div>
+  <p id="source"></p>
+</header>
+<section class="monitor" aria-label="波形、参照段与 A/B 试听">
+  <div class="scope">
+    <canvas id="scope" width="744" height="200" aria-label="当前候选输出波形"></canvas>
+    <ul id="meters" aria-label="当前候选电平与兼容性"></ul>
+  </div>
+
+  <section class="reference-panel" aria-labelledby="reference-title">
+    <div class="reference-heading">
+      <h2 id="reference-title">电平匹配参照段</h2>
+      <p>在声源波形上按住拖动以圈选一段；选择始终限制在源素材范围内。系统按该段每个交付声道、每个样点的平方均值比较两版，只衰减电平较高的一版，且匹配只用于试听。</p>
+    </div>
+    <canvas id="reference-scope" width="744" height="112" aria-label="源素材波形，可拖动圈选电平匹配参照段"></canvas>
+    <div class="range-controls">
+      <label>起点 <input id="range-start-ms" type="number" min="0" step="any" inputmode="decimal" aria-label="参照段起点，毫秒"> ms</label>
+      <label>终点 <input id="range-end-ms" type="number" min="0" step="any" inputmode="decimal" aria-label="参照段终点，毫秒"> ms</label>
+      <span id="range-detail" class="range-detail"></span>
+      <button id="range-full" type="button">选择全段</button>
+    </div>
+  </section>
+
+  <div class="transport ab-transport" role="group" aria-label="确认版与候选试听">
+    <button id="play-confirmed" type="button" aria-pressed="false" disabled>试听确认版 A</button>
+    <button id="play-candidate" type="button" aria-pressed="false">试听候选 B</button>
+    <button id="stop" type="button">停止</button>
+    <button id="confirm" type="button" class="confirm-button">确认当前候选为成品</button>
+    <button id="save" type="button" disabled>下载确认版 WAV</button>
+    <output id="status" role="status"></output>
+  </div>
+
+  <div id="comparison" class="comparison" aria-live="polite">
+    <p id="confirmed-info" class="confirmed-info">尚未冻结确认版。生成并检查候选后，点击“确认当前候选为成品”。</p>
+    <div id="match-status" class="match-status">确认版与候选都渲染后，这里会显示圈选段的电平匹配结果。</div>
+  </div>
+</section>
+
 <form id="settings">
-<h2>声道矩阵</h2><ul id="input-peaks" aria-label="输入声道峰值"></ul>
-<div class="scroll">
-<table>
-<thead><tr><th>输入</th><th>左系数</th><th>右系数</th><th>延迟（毫秒）</th><th>静音</th></tr></thead>
-<tbody id="routes"></tbody></table></div>
-<div class="finish"><label>交付 <select id="mode"><option value="stereo">立体声</option><option value="mono">单声道</option></select></label><label>峰值上限（dB） <input id="ceiling" type="number" min="-30" max="0" step=".1" value="-1"></label><label><input id="protect" type="checkbox" checked> 保护裕量</label><button type="submit">生成监听结果</button></div></form></main>
+  <h2>候选声道矩阵</h2>
+  <ul id="input-peaks" aria-label="输入声道峰值"></ul>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>输入</th><th>左系数</th><th>右系数</th><th>延迟（毫秒）</th><th>静音</th></tr></thead>
+      <tbody id="routes"></tbody>
+    </table>
+  </div>
+  <div class="finish">
+    <label>候选交付 <select id="mode"><option value="stereo">立体声</option><option value="mono">单声道（试听送两耳）</option></select></label>
+    <label>峰值上限（dB） <input id="ceiling" type="number" min="-30" max="0" step=".1" value="-1"></label>
+    <label><input id="protect" type="checkbox" checked> 保护裕量</label>
+    <button type="submit">生成候选结果</button>
+  </div>
+  <p class="workflow-hint">确认时会冻结候选的交付声道、峰值保护设置和含延迟的文件尾部；之后继续调整出的新候选不会改变下载内容。切换声源会清除旧确认版，需重新确认新声源候选后才能下载。</p>
+</form>
+</main>
 <script type="module" src="web/app.js"></script>
 </body>
 </html>

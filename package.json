@@ -8,6 +8,7 @@
   },
   "scripts": {
     "build": "node tools/build.js",
-    "start": "node server/start.js"
+    "start": "node server/start.js",
+    "test": "node tools/preview-check.js && node tools/ab-player-check.js && node tools/app-smoke.js"
   }
 }
