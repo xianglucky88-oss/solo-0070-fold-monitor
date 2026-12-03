@@ -8,6 +8,9 @@
   },
   "scripts": {
     "build": "node tools/build.js",
-    "start": "node server/start.js"
+    "start": "node server/start.js",
+    "test": "node tools/test-constrained-quantize.js && node tools/test-constrained-delivery.js",
+    "test:quantize": "node tools/test-constrained-quantize.js",
+    "test:delivery": "node tools/test-constrained-delivery.js"
   }
 }
