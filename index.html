@@ -20,7 +20,24 @@
 <table>
 <thead><tr><th>输入</th><th>左系数</th><th>右系数</th><th>延迟（毫秒）</th><th>静音</th></tr></thead>
 <tbody id="routes"></tbody></table></div>
-<div class="finish"><label>交付 <select id="mode"><option value="stereo">立体声</option><option value="mono">单声道</option></select></label><label>峰值上限（dB） <input id="ceiling" type="number" min="-30" max="0" step=".1" value="-1"></label><label><input id="protect" type="checkbox" checked> 保护裕量</label><button type="submit">生成监听结果</button></div></form></main>
+<div class="finish"><label>交付 <select id="mode"><option value="stereo">立体声</option><option value="mono">单声道</option></select></label><label>峰值上限（dB） <input id="ceiling" type="number" min="-30" max="0" step=".1" value="-1"></label><label><input id="protect" type="checkbox" checked> 保护裕量</label><button type="submit">生成监听结果</button></div></form>
+<section id="diagnostics" class="diagnostics" aria-labelledby="diag-title">
+<h2 id="diag-title">削波归因诊断 <span id="diag-revision" class="diag-badge" hidden></span></h2>
+<p class="diag-hint">按当前已生成的配方分析<b>保护前</b>的交付波形：点选时间区间与交付声道，列出连续越过 PCM16 正负边界的段，并给出每段最少的同时移除路径组合。建议只用于诊断试听，不会写回配方。</p>
+<div class="diag-controls">
+<label>交付声道
+<select id="diag-channel" aria-label="诊断交付声道"></select></label>
+<label>区间起（秒）<input id="diag-start" type="number" min="0" step="0.001" value="0" aria-label="诊断区间起点秒"></label>
+<label>区间止（秒）<input id="diag-end" type="number" min="0" step="0.001" aria-label="诊断区间终点秒"></label>
+<button id="diag-analyze" type="button">分析区间</button>
+<button id="diag-full" type="button">全段</button>
+<output id="diag-status" role="status"></output>
+</div>
+<div class="diag-canvas-wrap">
+<canvas id="diag-scope" width="1000" height="190" aria-label="保护前交付波形；在图上拖动可点选时间区间，红色为连续超限段"></canvas>
+</div>
+<div id="diag-segments" class="diag-segments"></div>
+</section></main>
 <script type="module" src="web/app.js"></script>
 </body>
 </html>

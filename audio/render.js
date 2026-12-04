@@ -11,6 +11,6 @@ export function renderMix(source, recipe){
   const pair=downmix(source,compileRoutes(recipe.routes,source.rate));
   const mono=fold(pair), selection=recipe.mode==='mono'?mono:pair;
   const output=headroom(selection,recipe.ceiling,recipe.protect);
-  return {...output,meters:output.samples.map(meter),rate:source.rate,profile:recipe.mode,
+  return {...output,raw:selection,meters:output.samples.map(meter),rate:source.rate,profile:recipe.mode,
     compatibility:compatibility(pair,mono),correlation:correlation(pair)};
 }

@@ -107,6 +107,18 @@
       "symbols": [
         "envelope"
       ]
+    },
+    {
+      "id": "audio/diagnose.js",
+      "path": "audio/diagnose.js",
+      "symbols": [
+        "analyzeDiagnosis",
+        "findOverloadRuns",
+        "frameContributions",
+        "findMinimumCombo",
+        "buildAuditionPair",
+        "commonAttenuation"
+      ]
     }
   ],
   "workflows": [
@@ -208,6 +220,28 @@
         "audio/encode.js",
         "audio/decode.js",
         "audio/envelope.js"
+      ]
+    },
+    {
+      "id": "diagnose",
+      "name": "削波归因与最少移除组合",
+      "entry": "浏览器中的「削波归因诊断」流程",
+      "success": "点选交付区间与声道，列出保护前连续超限段、最严重帧各路贡献，并给出最少同时移除组合与共用衰减诊断试听",
+      "failure": "静音/无贡献路被计入、单声道未按折叠、组合非最少或平局顺序错误、诊断写回配方",
+      "verification": "node tools/preview-check.js diagnose",
+      "steps": [
+        "audio/diagnose.js (analyzeDiagnosis)",
+        "audio/diagnose.js (findOverloadRuns)",
+        "audio/diagnose.js (frameContributions)",
+        "audio/diagnose.js (findMinimumCombo)",
+        "audio/diagnose.js (buildAuditionPair)"
+      ],
+      "module_ids": [
+        "audio/diagnose.js",
+        "audio/delay.js",
+        "audio/matrix.js",
+        "audio/fold.js",
+        "web/diagnostic-panel.js"
       ]
     }
   ],
