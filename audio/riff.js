@@ -1,6 +1,5 @@
-export function tag(view,offset){
-  return String.fromCharCode(...Array.from({length:4},(_,i)=>view.getUint8(offset+i)));
-}
+import {tag} from './riff-tag.js';
+export {tag};
 export function chunks(bytes){
   const view=new DataView(bytes);
   if(view.byteLength<12 || tag(view,0)!=='RIFF' || tag(view,8)!=='WAVE') throw Error('需要 RIFF/WAVE 文件。');

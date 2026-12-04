@@ -10,6 +10,19 @@
 <header>
 <h1>折声监听台</h1>
 <div><label>导入 PCM WAV <input id="upload" type="file" accept=".wav,audio/wav"></label><button id="demo">恢复样音</button></div><p id="source"></p></header>
+<section class="rescue">
+<h2>整批停电抢救</h2>
+<div class="rescue-controls">
+<label>同批录音 <input id="rescue-files" type="file" accept=".wav,audio/wav" multiple></label>
+<label>场记清单（JSON）<input id="rescue-manifest" type="file" accept=".json,application/json"></label>
+<fieldset id="rescue-profiles"><legend>可接受写入配置</legend>
+<label><input type="checkbox" value="A" checked> 固件 A</label>
+<label><input type="checkbox" value="B" checked> 固件 B</label></fieldset>
+<button id="rescue-run" type="button">开始整批抢救</button>
+</div>
+<p class="hint">普通 WAV 仍走顶部严格导入；抢救入口只在样点对齐、唯一 PCM16 格式与已确认记录都满足时产出共同确认前缀，缺失帧不补静音。</p>
+<div id="rescue-report" role="status"></div>
+</section>
 <section class="monitor">
 <div class="scope">
 <canvas id="scope" width="744" height="200" aria-label="输出波形"></canvas><ul id="meters"></ul></div>

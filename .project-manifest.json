@@ -107,6 +107,44 @@
       "symbols": [
         "envelope"
       ]
+    },
+    {
+      "id": "audio/riff-tag.js",
+      "path": "audio/riff-tag.js",
+      "symbols": [
+        "tag"
+      ]
+    },
+    {
+      "id": "audio/rescue/profiles.js",
+      "path": "audio/rescue/profiles.js",
+      "symbols": [
+        "writeProfiles",
+        "profileById",
+        "allowsAncillary",
+        "padAfter"
+      ]
+    },
+    {
+      "id": "audio/rescue/parser.js",
+      "path": "audio/rescue/parser.js",
+      "symbols": [
+        "parseCandidates"
+      ]
+    },
+    {
+      "id": "audio/rescue/batch.js",
+      "path": "audio/rescue/batch.js",
+      "symbols": [
+        "rescueBatch"
+      ]
+    },
+    {
+      "id": "audio/rescue/render-rescue.js",
+      "path": "audio/rescue/render-rescue.js",
+      "symbols": [
+        "renderRescue"
+      ]
     }
   ],
   "workflows": [
@@ -208,6 +246,27 @@
         "audio/encode.js",
         "audio/decode.js",
         "audio/envelope.js"
+      ]
+    },
+    {
+      "id": "rescue",
+      "name": "整批停电抢救",
+      "entry": "浏览器中的「整批停电抢救」流程",
+      "success": "按场记配置选出解释参考记录最多的解析，交付共同确认前缀",
+      "failure": "无合法解释时逐件报告冲突并保留上一批可用制品",
+      "verification": "node tools/preview-check.js rescue",
+      "steps": [
+        "audio/rescue/profiles.js (writeProfiles)",
+        "audio/rescue/parser.js (parseCandidates)",
+        "audio/rescue/batch.js (rescueBatch)",
+        "audio/rescue/render-rescue.js (renderRescue)"
+      ],
+      "module_ids": [
+        "audio/riff-tag.js",
+        "audio/rescue/profiles.js",
+        "audio/rescue/parser.js",
+        "audio/rescue/batch.js",
+        "audio/rescue/render-rescue.js"
       ]
     }
   ],
