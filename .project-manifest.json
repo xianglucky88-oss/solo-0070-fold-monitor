@@ -107,6 +107,54 @@
       "symbols": [
         "envelope"
       ]
+    },
+    {
+      "id": "audio/delivery-errors.js",
+      "path": "audio/delivery-errors.js",
+      "symbols": [
+        "DeliveryCancelledError",
+        "WavTruncatedError",
+        "WritePermissionError",
+        "SaveFailedError",
+        "failureReason"
+      ]
+    },
+    {
+      "id": "audio/stream-wav.js",
+      "path": "audio/stream-wav.js",
+      "symbols": [
+        "readWavInfo",
+        "readExactAt",
+        "bufferByteSource",
+        "MAX_WAV_BYTES"
+      ]
+    },
+    {
+      "id": "audio/stream-render.js",
+      "path": "audio/stream-render.js",
+      "symbols": [
+        "measureDelivery",
+        "encodeDelivery",
+        "deliverWav",
+        "computeOutputBlock",
+        "prepareDelivery",
+        "estimateWorkingSetBytes"
+      ]
+    },
+    {
+      "id": "audio/clip.js",
+      "path": "audio/clip.js",
+      "symbols": [
+        "renderAuditionClip"
+      ]
+    },
+    {
+      "id": "audio/delivery-ledger.js",
+      "path": "audio/delivery-ledger.js",
+      "symbols": [
+        "DeliveryLedger",
+        "snapshotRecipe"
+      ]
     }
   ],
   "workflows": [
@@ -208,6 +256,35 @@
         "audio/encode.js",
         "audio/decode.js",
         "audio/envelope.js"
+      ]
+    },
+    {
+      "id": "long",
+      "name": "长节目分段交付",
+      "entry": "浏览器中导入 ≤512 MiB WAV 后「生成监听结果」再「保存 WAV」；Node 侧 node tools/deliver.js",
+      "success": "任意分段大小产出与小文件路径逐字节相同的 PCM16 及有效帧数；全篇单一增益（末尾大峰影响开头，单声道按折叠峰）；跨边界样点位置正确；尾部止于最后有效路由帧；峰值/RMS 按保护后整篇显示；短片段试听；本地写入入口直接保存；取消/截断/保存失败明确标记且历史交付保留",
+      "failure": "源尾部截断、取消或写入失败时本次交付标记失败并给出原因，已完成交付仍可用当前配方重启",
+      "verification": "node tools/preview-check.js long && node tools/preview-check.js long-policy && node tools/long-check.js",
+      "steps": [
+        "audio/stream-wav.js (readWavInfo/readExactAt)",
+        "audio/recipe.js (validateRecipe)",
+        "audio/delay.js (compileRoutes)",
+        "audio/stream-render.js (measureDelivery/encodeDelivery/deliverWav)",
+        "audio/fold.js (fold 口径)",
+        "audio/headroom.js (全篇增益口径)",
+        "audio/encode.js (wavHeaderBytes/PCM16)",
+        "audio/delivery-ledger.js (DeliveryLedger)",
+        "web/write-entry.js (showSaveFilePicker)"
+      ],
+      "module_ids": [
+        "audio/stream-wav.js",
+        "audio/stream-render.js",
+        "audio/clip.js",
+        "audio/delivery-ledger.js",
+        "audio/delivery-errors.js",
+        "web/source.js",
+        "web/app.js",
+        "web/write-entry.js"
       ]
     }
   ],

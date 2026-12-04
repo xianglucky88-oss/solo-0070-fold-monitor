@@ -32,6 +32,14 @@
     {
       "workflow_id": "export",
       "command": "node tools/preview-check.js export"
+    },
+    {
+      "workflow_id": "long",
+      "command": "node tools/preview-check.js long"
+    },
+    {
+      "workflow_id": "long-policy",
+      "command": "node tools/preview-check.js long-policy"
     }
   ]
 }

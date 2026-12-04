@@ -13,5 +13,6 @@
 | 检查折叠兼容 | 先合成一对声道再折为单声道并报告相关性 | 左右反相时监测到抵消 | `node tools/preview-check.js fold` |
 | 限制样点峰值 | 以交付波形峰值计算全局增益并复测 | 浓缩合成造成超限时增益保护生效 | `node tools/preview-check.js protect` |
 | 编码试听结果 | 将当前交付内容编码，回读声道/帧数 | 错误文件头或声道交错会破坏回读 | `node tools/preview-check.js export` |
+| 长节目分段交付 | 流式解析 ≤512 MiB PCM16 WAV，两趟分段测量/编码，按矩阵与全篇唯一增益出件并经本地写入入口保存 | 任意分段大小须与小文件路径逐字节相同；跨边界样点错位、尾部多延、末尾大峰不影响开头增益、单声道未按折叠峰、取消/截断/保存失败未标失败或清除历史交付均为不通过 | `node tools/preview-check.js long`、`node tools/preview-check.js long-policy`、`node tools/long-check.js` |
 
 可运行 `node tools/preview-check.js` 一次检查上表全部操作。数据合同和显示限制见 `README.md`。

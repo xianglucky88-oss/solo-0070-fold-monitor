@@ -1,6 +1,6 @@
 {
-  "name": "fold-monitor",
-  "version": "1.0.0",
+  "name": "solo-0070-fold-monitor",
+  "version": "1.1.0",
   "private": true,
   "type": "module",
   "engines": {
@@ -8,6 +8,10 @@
   },
   "scripts": {
     "build": "node tools/build.js",
-    "start": "node server/start.js"
+    "start": "node server/start.js",
+    "check": "node tools/preview-check.js",
+    "test": "node tools/preview-check.js && node tools/long-check.js",
+    "check:long": "node tools/long-check.js",
+    "deliver": "node tools/deliver.js"
   }
 }
